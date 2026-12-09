@@ -24,13 +24,14 @@ $("tag-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefau
 $("question-image").onchange=e=>{questionImageFile=e.target.files[0]||null;fileToPreview(questionImageFile,$("question-preview"))};
 
 $("question-form").addEventListener("submit",async e=>{
+ const form=e.currentTarget;
  e.preventDefault();if(!requireDb())return;
- const btn=e.currentTarget.querySelector("button[type=submit]");btn.disabled=true;
+ const btn=form.querySelector("button[type=submit]");btn.disabled=true;
  try{
   const image_url=await uploadImage(questionImageFile);
   const payload={asker_name:$("asker-name").value.trim(),category:$("category").value.trim()||null,tags:selectedTags,question_text:$("question-text").value.trim(),image_url};
   const {error}=await db.from("kb_questions").insert(payload);if(error)throw error;
-  e.currentTarget.reset();selectedTags=[];questionImageFile=null;renderSelectedTags();$("question-preview").innerHTML="";toast("質問を投稿したよ！");await loadFeed();
+  form.reset();selectedTags=[];questionImageFile=null;renderSelectedTags();$("question-preview").innerHTML="";toast("質問を投稿したよ！");await loadFeed();
  }catch(err){toast(err.message||"投稿できなかったよ")}
  finally{btn.disabled=false}
 });
