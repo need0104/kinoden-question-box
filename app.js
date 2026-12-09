@@ -1,7 +1,7 @@
 /* きの伝質問箱
    Supabase の URL と anon key を下の2項目に設定して利用してください。 */
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://nvenpgvemzdfixhzwtmu.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_qry-JoKqQs_RV1S4Gm4B7g_8S4wAVfP";
 const hasConfig = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = hasConfig && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
