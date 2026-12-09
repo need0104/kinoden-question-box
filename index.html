@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#7868d8">
+  <title>きの伝質問箱</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">Q</span><div><h1>きの伝質問箱</h1><p>気軽に質問してみよう！</p></div></div>
+    <button class="ghost" id="staff-open">回答者ログイン</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div><span class="eyebrow">KINODEN Q&amp;A</span><h2>聞きたいこと、<br>ここで聞いてみよう。</h2>
+      <p>質問も回答も、写真つきで投稿できるよ。</p></div>
+      <div class="hero-art" aria-hidden="true"><span>?</span><i>✦</i><b>Q&amp;A</b></div>
+    </section>
+
+    <section class="panel" id="ask-panel">
+      <div class="section-head"><div><span class="eyebrow">POST A QUESTION</span><h2>質問を投稿する</h2></div><span class="step">01</span></div>
+      <form id="question-form">
+        <label>投稿者名<input id="asker-name" maxlength="24" placeholder="表示する名前" required></label>
+        <label>カテゴリー<input id="category" maxlength="30" placeholder="例：ゲーム、雑談、相談"></label>
+        <label>質問の種類 <span class="muted">（ハッシュタグのように自由に追加）</span>
+          <div class="tag-entry"><input id="tag-input" maxlength="20" placeholder="例：#初心者向け"><button type="button" class="small-btn" id="add-tag">追加</button></div>
+          <div id="selected-tags" class="chips"></div>
+        </label>
+        <label>質問内容<textarea id="question-text" maxlength="1500" rows="4" placeholder="質問を書いてね..." required></textarea></label>
+        <label>写真を添付 <span class="muted">（任意・画像1枚）</span><input id="question-image" type="file" accept="image/*"></label>
+        <div id="question-preview" class="preview"></div>
+        <button class="primary" type="submit">質問を投稿する <span>→</span></button>
+      </form>
+      <p class="notice">※投稿者名は入力した名前が表示されます。個人情報は書かないでね。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><span class="eyebrow">DISCOVER</span><h2>人気のタグ</h2></div></div>
+      <div id="popular-tags" class="chips"><span class="muted">読み込み中...</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head feed-head"><div><span class="eyebrow">PUBLIC BOARD</span><h2>みんなの質問・回答</h2></div>
+        <button class="ghost" id="clear-filter">タグ解除</button></div>
+      <div id="feed-filter" class="muted"></div>
+      <div id="feed" class="feed"><div class="empty">質問を読み込んでいます...</div></div>
+    </section>
+    <footer>きの伝質問箱 <span>·</span> みんなが安心して使える場所にしよう</footer>
+  </main>
+
+  <dialog id="staff-dialog" class="modal">
+    <form method="dialog" class="modal-top"><div><span class="eyebrow">ANSWERER ONLY</span><h2>回答者ログイン</h2></div><button class="close" aria-label="閉じる">×</button></form>
+    <div id="staff-login">
+      <label>回答者名<input id="staff-name" maxlength="40" placeholder="回答者名"></label>
+      <label>秘密コード<input id="staff-code" type="password" maxlength="100" placeholder="秘密コード"></label>
+      <button class="primary full" id="staff-login-btn" type="button">ログイン</button>
+      <p class="muted tiny">回答者名と秘密コードは管理者から受け取ってね。</p>
+    </div>
+    <div id="staff-area" hidden>
+      <div class="staff-bar"><strong id="staff-welcome"></strong><button id="staff-logout" class="ghost">ログアウト</button></div>
+      <p class="muted">ここでは未回答の質問をすべて確認できます。回答者名は公開されません。</p>
+      <div id="staff-queue"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
